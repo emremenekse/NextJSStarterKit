@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Starter Kit
 
-## Getting Started
+Reusable and extensible Next.js starter template with:
+- App Router + TypeScript
+- Tailwind CSS v4
+- Reusable UI components (shadcn/ui style)
+- Cookie-based API service layer
+- Auth pages boilerplate
+- Dark/Light theme toggle
 
-First, run the development server:
+## Quick Start
+
+Requirements:
+- Node.js `>= 20`
+- npm `>= 10`
+
+Install and run:
+
+```bash
+npm install
+npm run dev
+```
+
+Open: [http://localhost:3000](http://localhost:3000)
+
+## Available Scripts
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
+npm run lint
+npm run lint:fix
+npm run type-check
+npm run format
+npm run format:check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Current Routes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Home / UI showcase:
+- `/`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Auth pages:
+- `/login`
+- `/register`
+- `/verify-email`
+- `/forgot-password`
+- `/reset-password`
 
-## Learn More
+Note: Dashboard routes are intentionally removed for now.
 
-To learn more about Next.js, take a look at the following resources:
+## Theme System
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Light/Dark mode with toggle on home page
+- Global fonts:
+  - `Inter` (sans)
+  - `JetBrains Mono` (mono)
+- Theme tokens are defined in:
+  - `src/app/globals.css`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Service (Cookie-Based)
 
-## Deploy on Vercel
+Main file:
+- `src/services/api.service.ts`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+What it handles:
+- `credentials: "include"` requests
+- CSRF token retrieval/cache
+- 401 refresh retry flow
+- Global loading/toast integration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Configs:
+- `src/config/api.config.ts`
+- `src/config/auth.config.ts`
+
+## Utilities and Hooks
+
+Hooks:
+- `useAuth` -> `src/hooks/use-auth.ts`
+- `useApi` -> `src/hooks/use-api.ts`
+
+Utilities:
+- relative time formatter -> `src/utils/date.util.ts`
+- health score helper -> `src/utils/health-score.util.ts`
+- toast helper -> `src/utils/toast.util.ts`
+
+## UI Layer
+
+Reusable components live in:
+- `src/components/ui/*`
+
+Showcase screen:
+- `src/components/showcase/ui-showcase.tsx`
+
+This screen demonstrates core components like Button, Input, Card, Modal, Dropdown, Toast, DataTable, EmptyState, Skeleton, LoadingSpinner, Badge, and ConfirmDialog.
+
+## Environment Variables
+
+Copy `.env.example` and adjust values:
+
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_NAME=NextJS Starter Kit
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api
+NEXT_PUBLIC_LOGIN_PATH=/login
+AUTH_COOKIE_NAME=access_token
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/starter
+JWT_SECRET=replace-with-a-secure-random-string
+```
+
+## Project Structure (Simplified)
+
+```txt
+src/
+  app/
+  components/
+    providers/
+    showcase/
+    ui/
+  config/
+  hooks/
+  lib/
+  models/
+  services/
+  utils/
+```
